@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 40 22% 94%;
+  --foreground: 0 0% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 4%;
+  --primary: 18 100% 56%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 40 22% 90%;
+  --secondary-foreground: 0 0% 4%;
+  --muted: 40 22% 90%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 18 100% 56%;
+  --accent-foreground: 0 0% 4%;
+  --destructive: 0 84% 55%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 4%;
+  --input: 0 0% 4%;
+  --ring: 18 100% 56%;
+  --radius: 0.25rem;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f2ec;
+  color: #0a0a0a;
+}
+
+code {
+  font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, monospace;
+}
+
+::selection {
+  background: #ff5b1f;
+  color: #0a0a0a;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
