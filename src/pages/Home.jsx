@@ -2,39 +2,86 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Calendar, Trophy, Users, Flag, Zap, ChevronRight } from "lucide-react";
 import { HERO_IMAGE, drivers, news, gallery, results, upcoming, partners, wantedDriver } from "../mock";
+import BgDecor from "../components/BgDecor";
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
 function Hero() {
+  // Ganti URL ini dengan path file video Anda (misal: "/hero-video.mp4")
+  const HERO_VIDEO_URL = "/hero-video.mp4";
+
   return (
     <section className="relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-3 md:px-6 pt-6">
-        <div className="relative border-[3px] border-black overflow-hidden bg-black">
-          <img src={HERO_IMAGE} alt="JPRT race car" className="w-full h-[60vh] md:h-[78vh] object-cover opacity-90" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-          <div className="absolute inset-0 stripes-bg opacity-[0.06]" />
-          <div className="absolute top-4 left-4 flex items-center gap-2 bg-[#ff5b1f] border-[3px] border-black px-3 py-1.5 mono-font text-[11px] uppercase">
-            <span className="w-2 h-2 bg-black rounded-full pulse-dot" /> Season 2025
+        <div className="relative border-[3px] border-black overflow-hidden bg-black min-h-[560px] md:min-h-[640px] flex flex-col justify-end">
+          
+          {/* 1. Background Video Full-Width */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover z-0 opacity-90"
+          >
+            <source src={HERO_VIDEO_URL} type="video/mp4" />
+            Browser Anda tidak mendukung tag video.
+          </video>
+
+          {/* 2. Gradient Gelap Tipis (Agar video tetap jernih & teks tetap kontras) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-black/20 z-10 pointer-events-none" />
+
+          {/* 3. Aksen Halftone & Garis Lintasan Halus */}
+          <div className="absolute inset-0 z-10 pointer-events-none opacity-40">
+            <BgDecor variant="dark" intensity={0.5} />
           </div>
-          <div className="absolute top-4 right-4 bg-white border-[3px] border-black px-3 py-1.5 mono-font text-[11px] uppercase">
-            EST. 2019 — JEMBER
-          </div>
-          <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-14">
-            <div className="mono-font text-[11px] uppercase text-[#ff5b1f] mb-3 tracking-widest">// We are</div>
-            <h1 className="display-font text-white text-[15vw] md:text-[10vw] leading-[0.85] tracking-tighter">
-              JPRT<span className="text-[#ff5b1f]">.</span>
-            </h1>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mt-6">
-              <p className="text-white/90 max-w-xl text-lg leading-snug">
-                <span className="text-[#ff5b1f] display-font">RACING SPECIALIST.</span> A sim racing team engineered around three things: pace, precision, and pressure. This is how we drive.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link to="/drivers" className="brut-btn">MEET THE ROOSTERS <ArrowRight className="w-4 h-4" /></Link>
-                <Link to="/results" className="brut-btn-outline !bg-white">RESULTS →</Link>
-              </div>
+
+          {/* 4. Teks Vertikal Portimao */}
+          <div className="hidden md:flex absolute left-2 top-0 bottom-0 z-20 items-center pointer-events-none">
+            <div
+              className="display-font text-white/30 tracking-tighter whitespace-nowrap"
+              style={{
+                writingMode: "vertical-rl",
+                transform: "rotate(180deg)",
+                fontSize: "min(8vw, 110px)",
+                lineHeight: 0.85,
+              }}
+            >
+              WEAREJPRT <span className="text-[#ff5b1f]">•</span> WEAREJPRT
             </div>
           </div>
+
+          {/* 5. Konten Utama (Teks WE ARE JPRT di atas Video) */}
+          <div className="relative z-20 p-6 md:p-14 md:pl-32 max-w-3xl">
+            <div className="mono-font text-[11px] uppercase text-[#ff5b1f] mb-3 tracking-widest flex items-center gap-2">
+              <span className="w-2 h-2 bg-[#ff5b1f] rounded-full pulse-dot" /> SEASON 2026
+            </div>
+            <h1 className="display-font text-white text-[16vw] md:text-[9vw] leading-[0.82] tracking-tighter drop-shadow-[6px_6px_0_rgba(0,0,0,0.9)]">
+              WE ARE<br />
+              <span className="text-[#ff5b1f]">JPRT<span className="text-white">.</span></span>
+            </h1>
+            <p className="text-neutral-200 max-w-lg text-base md:text-lg leading-snug mt-5 font-normal">
+              <span className="display-font text-[#ff5b1f]">RACING SPECIALIST.</span> A sim racing team engineered around canda and tawa.
+            </p>
+            <div className="flex flex-wrap gap-3 mt-6">
+              <Link to="/drivers" className="brut-btn">
+                MEET THE ROOSTERS <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/results" className="brut-btn-outline !bg-white">
+                RESULTS →
+              </Link>
+            </div>
+          </div>
+
+          {/* 6. Tag Sudut */}
+          <div className="absolute top-4 right-4 bg-white border-[3px] border-black px-3 py-1.5 mono-font text-[11px] uppercase z-30">
+            EST. 2022 • JEMBER
+          </div>
+          <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-black text-[#ff5b1f] border-[3px] border-white px-3 py-1.5 mono-font text-[11px] uppercase z-30">
+            <Zap className="w-3.5 h-3.5" /> NEXT: Sprint Series R2 • 11 SEP
+          </div>
         </div>
+
+        {/* Baris Statistik */}
         <div className="grid grid-cols-2 md:grid-cols-4 -mt-[3px]">
           {[
             { k: "70+", v: "RACE WINS" },
@@ -42,7 +89,12 @@ function Hero() {
             { k: "6", v: "DRIVERS" },
             { k: "12", v: "CHAMPIONSHIPS" },
           ].map((s, i) => (
-            <div key={i} className={`border-[3px] border-black p-5 ${i % 2 === 0 ? "bg-[#ff5b1f]" : "bg-white"} ${i > 0 ? "md:border-l-0" : ""} ${i > 1 ? "md:border-t-0" : ""}`}>
+            <div
+              key={i}
+              className={`border-[3px] border-black p-5 ${
+                i % 2 === 0 ? "bg-[#ff5b1f]" : "bg-white"
+              } ${i > 0 ? "md:border-l-0" : ""} ${i > 1 ? "md:border-t-0" : ""}`}
+            >
               <div className="display-font text-4xl md:text-5xl">{s.k}</div>
               <div className="mono-font text-[11px] uppercase mt-1">{s.v}</div>
             </div>
