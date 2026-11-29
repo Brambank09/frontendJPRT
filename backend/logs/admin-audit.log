@@ -1,0 +1,8 @@
+2026-11-28T00:09:10.074+07:00 INFO  JPRT_ADMIN_AUDIT - event=ADMIN_API method=POST path=/api/news status=201 username=jprtadmin ip=0:0:0:0:0:0:0:1
+2026-11-28T00:09:10.119+07:00 INFO  JPRT_ADMIN_AUDIT - event=ADMIN_API method=POST path=/api/media/news/13 status=200 username=jprtadmin ip=0:0:0:0:0:0:0:1
+2026-11-28T01:24:50.844+07:00 INFO  JPRT_ADMIN_AUDIT - event=LOGIN_SUCCESS username=jprtadmin ip=0:0:0:0:0:0:0:1
+2026-11-28T01:24:50.848+07:00 INFO  JPRT_ADMIN_AUDIT - event=ADMIN_API method=POST path=/api/auth/login status=200 username=jprtadmin ip=0:0:0:0:0:0:0:1
+2026-11-28T13:34:56.608+07:00 INFO  JPRT_ADMIN_AUDIT - event=LOGIN_SUCCESS username=jprtadmin ip=0:0:0:0:0:0:0:1
+2026-11-28T13:34:56.611+07:00 INFO  JPRT_ADMIN_AUDIT - event=ADMIN_API method=POST path=/api/auth/login status=200 username=jprtadmin ip=0:0:0:0:0:0:0:1
+2026-11-29T17:12:03.784+07:00 INFO  JPRT_ADMIN_AUDIT - event=LOGIN_SUCCESS username=jprtadmin ip=0:0:0:0:0:0:0:1
+2026-11-29T17:12:03.786+07:00 INFO  JPRT_ADMIN_AUDIT - event=ADMIN_API method=POST path=/api/auth/login status=200 username=jprtadmin ip=0:0:0:0:0:0:0:1
