@@ -1,8 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@500;600;700;800;900&family=Oswald:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ff5b1f;
+    outline-offset: 2px;
+  }
+}
 
 :root {
   --background: 40 22% 94%;
@@ -25,6 +60,10 @@
   --input: 0 0% 4%;
   --ring: 18 100% 56%;
   --radius: 0.25rem;
+  --jprt-amber: #f29b38;
+  --jprt-orange: #ff6b2b;
+  --jprt-crimson: #b8233f;
+  --jprt-burgundy: #640d25;
 }
 
 body {

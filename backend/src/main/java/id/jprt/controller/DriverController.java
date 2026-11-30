@@ -10,6 +10,8 @@ import id.jprt.model.Driver; import id.jprt.repository.DriverRepository; import 
    item.id=id;
    if(item.mediaData==null)item.mediaData=existing.mediaData;
    if(item.mediaType==null)item.mediaType=existing.mediaType;
+   if(item.carMediaData==null)item.carMediaData=existing.carMediaData;
+   if(item.carMediaType==null)item.carMediaType=existing.carMediaType;
    return ResponseEntity.ok(repo.save(item));
  }}
  @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable long id){if(!repo.existsById(id))return ResponseEntity.notFound().build(); repo.deleteById(id); return ResponseEntity.noContent().build();}

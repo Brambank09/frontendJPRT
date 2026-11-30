@@ -1,4 +1,6 @@
 package id.jprt.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 @Entity @Table(name="drivers") public class Driver extends BaseEntity {
  public String name;
@@ -11,6 +13,13 @@ import jakarta.persistence.*;
  public Integer podiums;
  public Integer poles;
  public String imageUrl;
+ public String carImageUrl;
+ @JsonIgnore @Lob @Column(columnDefinition="LONGBLOB") public byte[] carMediaData;
+ @JsonIgnore public String carMediaType;
+ @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+ public boolean getHasCarMedia() {
+  return (carMediaType != null && !carMediaType.isBlank()) || (carMediaData != null && carMediaData.length > 0);
+ }
  @Column(columnDefinition="LONGTEXT") public String bio;
  public Driver(){}
 }

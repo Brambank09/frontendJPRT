@@ -14,6 +14,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   background: #0a0a0a;
   color: #fff;
@@ -36,11 +37,16 @@
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 0 #ff5b1f;
 }
+.brut-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
 .brut-btn-outline {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   background: #f5f2ec;
   color: #0a0a0a;
@@ -69,7 +75,10 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 40s linear infinite;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track.is-paused {
+  animation-play-state: paused;
 }
 
 /* Floating header entrance */
@@ -102,7 +111,7 @@
 /* Reveal on scroll */
 @keyframes rise {
   from { transform: translateY(24px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(0); opacity: 1; }
 }
 .rise { animation: rise 0.7s ease-out both; }
 
@@ -112,15 +121,84 @@
 .result-row:hover .row-arrow { opacity: 1; transform: translateX(0); }
 .row-arrow { opacity: 0; transform: translateX(-8px); transition: transform 0.2s ease, opacity 0.2s ease; }
 
-/* Ticker dot */
-@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
-
 /* Diagonal stripes bg */
 .stripes-bg {
   background-image: repeating-linear-gradient(135deg, transparent 0 26px, rgba(255,255,255,0.5) 26px 30px);
 }
 
+/* JPRT Sunset Stripes 4-band stepped livery motif */
+.jprt-sunset-bar {
+  background: linear-gradient(
+    90deg,
+    #f29b38 0% 25%,
+    #ff6b2b 25% 50%,
+    #b8233f 50% 75%,
+    #640d25 75% 100%
+  );
+}
+
+/* Roster Polaroid Poster Typography & Container Query Stage */
+.roster-poster-stage {
+  container-type: inline-size;
+}
+.poster-font-brand {
+  font-family: 'Archivo Black', 'Montserrat', sans-serif;
+}
+.poster-font-sans {
+  font-family: 'Montserrat', 'Space Grotesk', sans-serif;
+}
+.poster-font-num {
+  font-family: 'Oswald', 'Archivo Black', sans-serif;
+}
+
 /* Card hover lift */
 .card-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .card-lift:hover { transform: translate(-3px,-3px); box-shadow: 12px 12px 0 0 #0a0a0a; }
+
+/* News WRC slideshow text transitions (right to left) */
+@keyframes news-text-enter-rtl {
+  from { opacity: 0; transform: translateX(48px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes news-text-exit-rtl {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-48px); }
+}
+.news-slide-enter {
+  animation: news-text-enter-rtl 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.news-slide-exit {
+  animation: news-text-exit-rtl 0.32s ease-in forwards;
+  pointer-events: none;
+}
+
+/* Bullet progress bar fill */
+@keyframes slide-progress-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.slide-progress-bar {
+  transform-origin: left center;
+  animation: slide-progress-fill 6s linear forwards;
+}
+.slide-progress-bar.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .header-floating,
+  .rise,
+  .news-slide-enter,
+  .news-slide-exit,
+  .slide-progress-bar {
+    animation: none !important;
+  }
+  .brut-btn,
+  .brut-btn-outline,
+  .result-row,
+  .row-arrow,
+  .card-lift {
+    transition: none !important;
+  }
+}

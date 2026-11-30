@@ -1,5 +1,3 @@
-import React from "react";
-
 // Abstract flowing track lines + plus markers + halftone dots inspired by JPRT poster
 export default function BgDecor({ variant = "light", intensity = 0.5 }) {
   const stroke = variant === "dark" ? "#ffffff" : "#0a0a0a";
