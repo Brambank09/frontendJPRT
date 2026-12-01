@@ -10,6 +10,7 @@ import Drivers from "./pages/Drivers.jsx";
 import Results from "./pages/Results.jsx";
 import Upcoming from "./pages/Upcoming.jsx";
 import Admin from "./pages/Admin.jsx";
+import Gilakamu from "./pages/Gilakamu.jsx";
 
 const ADMIN_PATH = import.meta.env.VITE_ADMIN_PATH || "/jprt-control-x7k9p";
 
@@ -32,6 +33,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path={ADMIN_PATH} element={<Admin />} />
+          <Route path="/gilakamu" element={<Gilakamu />} />
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/news" element={<News />} />

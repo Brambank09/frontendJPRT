@@ -1,11 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRemoteState } from "../useRemote";
-import { X, Maximize2 } from "lucide-react";
+import { X, Maximize2, Search, ChevronDown } from "lucide-react";
 import headerGalleryBg from "../assets/header-gallery.jpg";
 
 export default function Gallery() {
   const { data: remoteGallery, loading, error } = useRemoteState("gallery");
   const [active, setActive] = useState(null);
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("");
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const [sortMode, setSortMode] = useState("newest");
+  const [orderOpen, setOrderOpen] = useState(false);
+  const categories = useMemo(() => [...new Set(remoteGallery.map(x => x.event).filter(Boolean))].sort(), [remoteGallery]);
+  const visible = useMemo(() => remoteGallery.filter(x => (!category || x.event === category) && `${x.caption || ""} ${x.event || ""}`.toLowerCase().includes(query.toLowerCase())).sort((a,b) => {
+    if(sortMode === "az") return String(a.caption || a.event || "").localeCompare(String(b.caption || b.event || ""));
+    if(sortMode === "za") return String(b.caption || b.event || "").localeCompare(String(a.caption || a.event || ""));
+    const dateA = String(a.createdAt || a.date || ""); const dateB = String(b.createdAt || b.date || "");
+    return sortMode === "oldest" ? dateA.localeCompare(dateB) || Number(a.id||0)-Number(b.id||0) : dateB.localeCompare(dateA) || Number(b.id||0)-Number(a.id||0);
+  }), [remoteGallery, query, category, sortMode]);
 
   useEffect(() => {
     if (!active) return undefined;
@@ -40,6 +52,13 @@ export default function Gallery() {
         </div>
       </div>
 
+
+      <div className="mt-4 grid md:grid-cols-[1fr_auto_auto] gap-3">
+        <label className="flex items-center gap-2 border-[3px] border-black bg-white px-3"><Search className="w-4 h-4"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="SEARCH GALLERY..." className="w-full min-h-[44px] py-2 bg-transparent focus:outline-none display-font text-sm"/></label>
+        <div className="relative"><button type="button" onClick={()=>setCategoryOpen(v=>!v)} className="min-h-[44px] w-full px-4 py-3 border-[3px] border-black bg-white display-font text-xs uppercase hover:bg-[#ff5b1f]">{category || "CATEGORY"}<ChevronDown className="inline w-4 h-4 ml-2"/></button>{categoryOpen && <div className="absolute z-30 top-full right-0 mt-1 min-w-full border-[3px] border-black bg-white">{["",...categories].map(c=><button key={c||"all"} type="button" onClick={()=>{setCategory(c);setCategoryOpen(false)}} className="block w-full min-h-[44px] px-4 py-2 text-left display-font text-xs uppercase hover:bg-[#ff5b1f]">{c||"ALL CATEGORIES"}</button>)}</div>}</div>
+        <div className="relative"><button type="button" onClick={()=>setOrderOpen(v=>!v)} className="min-h-[44px] w-full px-4 py-3 border-[3px] border-black bg-white display-font text-xs uppercase hover:bg-[#ff5b1f]">ORDER: {({newest:"NEWEST",oldest:"OLDEST",az:"A–Z",za:"Z–A"})[sortMode]}</button>{orderOpen && <div className="absolute z-30 top-full right-0 mt-1 min-w-full border-[3px] border-black bg-white">{[["newest","Newest"],["oldest","Oldest"],["az","A–Z"],["za","Z–A"]].map(([v,l])=><button key={v} type="button" onClick={()=>{setSortMode(v);setOrderOpen(false)}} className="block w-full min-h-[44px] px-4 py-2 text-left display-font text-xs uppercase hover:bg-[#ff5b1f]">{l}</button>)}</div>}</div>
+      </div>
+
       {loading ? (
         <div className="mt-6 border-[3px] border-black bg-white p-10 text-center mono-font text-sm uppercase">
           LOADING GALLERY...
@@ -48,13 +67,13 @@ export default function Gallery() {
         <div role="alert" className="mt-6 border-[3px] border-red-700 bg-red-100 text-red-900 p-6">
           Could not load gallery: {error}
         </div>
-      ) : remoteGallery.length === 0 ? (
+      ) : visible.length === 0 ? (
         <div className="mt-6 border-[3px] border-dashed border-black bg-white p-10 text-center display-font text-xl">
           GALLERY CONTENT COMING SOON.
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {remoteGallery.map((item) => (
+          {visible.map((item) => (
             <button
               type="button"
               key={item.id}

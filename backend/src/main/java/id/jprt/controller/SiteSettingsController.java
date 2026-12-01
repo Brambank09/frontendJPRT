@@ -28,6 +28,12 @@ public class SiteSettingsController {
         if (body.podiums != null) existing.podiums = body.podiums.trim();
         if (body.driversCount != null) existing.driversCount = body.driversCount.trim();
         if (body.championships != null) existing.championships = body.championships.trim();
+        if (body.homeNewsIds != null) existing.homeNewsIds = body.homeNewsIds;
+        if (body.homeGalleryIds != null) existing.homeGalleryIds = body.homeGalleryIds;
+        if (body.homeDriverIds != null) existing.homeDriverIds = body.homeDriverIds;
+        existing.homeNewsConfigured = body.homeNewsConfigured;
+        existing.homeGalleryConfigured = body.homeGalleryConfigured;
+        existing.homeDriversConfigured = body.homeDriversConfigured;
         return ResponseEntity.ok(repo.save(existing));
     }
 }

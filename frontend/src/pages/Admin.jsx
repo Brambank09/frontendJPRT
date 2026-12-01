@@ -227,6 +227,7 @@ export default function Admin() {
     ["upcoming", "UPCOMING", Calendar, store.upcoming.length],
     ["recruitment", "RECRUITMENT", UserPlus, pendingRecruitments || store.recruitments.length],
     ["site", "SITE INFO", Sliders, "HERO"],
+    ["home", "HOME CONTENT", ImageIcon, "SELECT"],
   ];
   const common = { onSave: save, onRemove: remove };
 
@@ -275,6 +276,7 @@ export default function Admin() {
           {tab === "recruitment" && (
             <RecruitmentAdmin items={store.recruitments} onUpdate={updateRecruitment} onRemove={remove} />
           )}
+          {tab === "home" && <HomeContentAdmin news={store.news} gallery={store.gallery} drivers={store.drivers} settings={store.settings} onSave={saveSettings} />}
           {tab === "site" && (
             <SiteSettingsAdmin
               key={`${store.settings.liveSeason}|${store.settings.raceWins}|${store.settings.podiums}|${store.settings.driversCount}|${store.settings.championships}`}
@@ -314,6 +316,43 @@ function ItemRow({ title, sub, image, onEdit, onDelete }) {
       </button>
     </div>
   );
+}
+
+
+function HomeContentAdmin({ news, gallery, drivers, settings, onSave }) {
+  const parseIds = (value) => String(value || "").split(",").map(v => v.trim()).filter(Boolean);
+  const [selectedNews, setSelectedNews] = useState(() => settings.homeNewsConfigured ? parseIds(settings.homeNewsIds) : news.map(x => String(x.id)));
+  const [selectedGallery, setSelectedGallery] = useState(() => settings.homeGalleryConfigured ? parseIds(settings.homeGalleryIds) : gallery.map(x => String(x.id)));
+  const [selectedDrivers, setSelectedDrivers] = useState(() => settings.homeDriversConfigured ? parseIds(settings.homeDriverIds) : drivers.map(x => String(x.id)));
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const toggle = (setter, list, id) => setter(list.includes(String(id)) ? list.filter(v => v !== String(id)) : [...list, String(id)]);
+  const selectionList = (title, items, selected, setter, label, sub, image) => (
+    <div className="border-[3px] border-black bg-white p-4">
+      <h3 className="display-font text-2xl mb-3">{title} <span className="mono-font text-sm">({selected.length}/{items.length})</span></h3>
+      {items.length === 0 ? <p className="text-sm">Belum ada konten.</p> : <div className="space-y-2 max-h-[420px] overflow-y-auto">
+        {items.map(item => <label key={item.id} className="flex items-center gap-3 border-2 border-black p-2 cursor-pointer hover:bg-[#fff4ec]">
+          <input type="checkbox" className="w-5 h-5 accent-[#ff5b1f]" checked={selected.includes(String(item.id))} onChange={() => toggle(setter, selected, item.id)} />
+          {image(item) && <img src={image(item)} alt="" className="w-14 h-14 object-cover border-2 border-black" />}
+          <span className="min-w-0"><span className="block display-font truncate">{label(item)}</span><span className="block mono-font text-[10px] uppercase text-neutral-600">{sub(item)}</span></span>
+        </label>)}
+      </div>}
+      <div className="flex gap-2 mt-3"><button type="button" className="brut-btn-outline !bg-white" onClick={() => setter(items.map(x => String(x.id)))}>SELECT ALL</button><button type="button" className="brut-btn-outline !bg-white" onClick={() => setter([])}>CLEAR</button></div>
+    </div>
+  );
+  const submit = async (e) => { e.preventDefault(); setSaving(true); setSaved(false); try {
+    await onSave({...settings, homeNewsIds:selectedNews.join(","), homeGalleryIds:selectedGallery.join(","), homeDriverIds:selectedDrivers.join(","), homeNewsConfigured:true, homeGalleryConfigured:true, homeDriversConfigured:true}); setSaved(true);
+  } finally { setSaving(false); } };
+  return <div><SectionHeader title="HOME CONTENT SELECTION" subtitle="Choose which News, Gallery and Drivers appear on the homepage" />
+    <p className="mb-4 text-sm">Centang konten yang ingin ditampilkan di Home. Konten yang tidak dipilih tetap tersimpan dan tetap tampil di halaman News, Gallery, atau Drivers masing-masing.</p>
+    {saved && <div role="status" className="mb-4 p-3 border-[3px] border-green-800 bg-green-100 text-green-900">Pilihan konten Home berhasil disimpan.</div>}
+    <form onSubmit={submit} className="space-y-4">
+      {selectionList("NEWS", news, selectedNews, setSelectedNews, x=>x.title, x=>x.category||x.date||"", x=>x.image)}
+      {selectionList("GALLERY", gallery, selectedGallery, setSelectedGallery, x=>x.caption||x.event||"Untitled media", x=>x.event||x.mediaKind||"", x=>x.src)}
+      {selectionList("DRIVERS", drivers, selectedDrivers, setSelectedDrivers, x=>x.name, x=>`#${x.number||"—"} • ${x.nickname||x.role||""}`, x=>x.image)}
+      <button type="submit" disabled={saving} className="brut-btn w-full justify-center">{saving?"SAVING...":"SAVE HOMEPAGE SELECTION"}</button>
+    </form>
+  </div>;
 }
 
 function SiteSettingsAdmin({ settings, onSave }) {

@@ -10,7 +10,8 @@ const fmtDate = (iso) => {
 };
 
 export default function Results() {
-  const { data: rows, loading, error } = useRemoteState("results");
+  const { data: rawRows, loading, error } = useRemoteState("results");
+  const rows = [...rawRows].sort((a,b) => String(b.date || "").localeCompare(String(a.date || "")) || Number(b.id || 0)-Number(a.id || 0));
   const [openId, setOpenId] = useState(null);
 
   return (

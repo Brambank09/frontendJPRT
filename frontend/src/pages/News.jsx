@@ -17,6 +17,8 @@ export default function News() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [sortOpen, setSortOpen] = useState(false);
+  const [sortMode, setSortMode] = useState("newest");
+  const [orderOpen, setOrderOpen] = useState(false);
 
   const categories = useMemo(
     () => [...new Set(remoteNews.map((n) => n.category).filter(Boolean))],
@@ -32,6 +34,13 @@ export default function News() {
       return matchesQuery && matchesCat;
     });
   }, [query, category, remoteNews]);
+
+  const sorted = useMemo(() => [...filtered].sort((a,b) => {
+    if (sortMode === "oldest") return String(a.date || "").localeCompare(String(b.date || "")) || Number(a.id || 0)-Number(b.id || 0);
+    if (sortMode === "az") return String(a.title || "").localeCompare(String(b.title || ""));
+    if (sortMode === "za") return String(b.title || "").localeCompare(String(a.title || ""));
+    return String(b.date || "").localeCompare(String(a.date || "")) || Number(b.id || 0)-Number(a.id || 0);
+  }), [filtered, sortMode]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 md:px-6 pt-8 pb-12">
@@ -52,47 +61,23 @@ export default function News() {
           <p className="max-w-xl mt-3 text-neutral-100">Race reports, signings, partnerships, and behind-the-scenes stories from the JPRT paddock.</p>
         </div>
       </div>
-      <div className="mt-4 grid md:grid-cols-[1fr_auto] gap-3 items-stretch">
+      <div className="mt-4 grid md:grid-cols-[1fr_auto_auto] gap-3 items-stretch">
         <label className="flex items-center gap-2 border-[3px] border-black bg-white px-3 focus-within:bg-[#fff4ec]">
           <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span className="sr-only">Search news articles</span>
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="SEARCH NEWS..."
-            className="w-full min-h-[44px] py-3 bg-transparent focus:outline-none display-font uppercase tracking-wide placeholder:text-neutral-500 text-sm"
-          />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="SEARCH NEWS..." className="w-full min-h-[44px] py-2 bg-transparent focus:outline-none display-font text-sm" />
         </label>
         <div className="relative">
-          <button
-            type="button"
-            aria-expanded={sortOpen}
-            onClick={() => setSortOpen((v) => !v)}
-            className="h-full min-h-[44px] w-full md:min-w-52 px-4 py-3 border-[3px] border-black bg-white display-font text-xs uppercase flex items-center justify-between gap-3 hover:bg-[#ff5b1f]"
-          >
-            <span className="flex items-center gap-2"><SlidersHorizontal className="w-4 h-4" aria-hidden="true" />{category || "SORT BY CATEGORY"}</span>
-            <ChevronDown className="w-4 h-4" aria-hidden="true" />
+          <button type="button" aria-expanded={sortOpen} onClick={() => setSortOpen(v => !v)} className="min-h-[44px] w-full px-4 py-3 border-[3px] border-black bg-white display-font text-xs uppercase hover:bg-[#ff5b1f]">
+            {category || "CATEGORY"}<ChevronDown className="inline w-4 h-4 ml-2" />
           </button>
-          {sortOpen && (
-            <div className="absolute z-30 top-full right-0 mt-1 w-full min-w-52 border-[3px] border-black bg-white shadow-[6px_6px_0_0_#0a0a0a]">
-              {categories.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => {
-                    setCategory(category === c ? "" : c);
-                    setSortOpen(false);
-                  }}
-                  className={`block w-full min-h-[44px] text-left px-4 py-3 border-b border-black/10 display-font text-xs uppercase hover:bg-[#ff5b1f] ${
-                    category === c ? "bg-[#fff0e8]" : ""
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
-              {categories.length === 0 && <div className="px-4 py-3 text-xs text-neutral-600">No categories available.</div>}
-            </div>
-          )}
+          {sortOpen && <div className="absolute z-30 top-full right-0 mt-1 min-w-full border-[3px] border-black bg-white shadow-[6px_6px_0_0_#0a0a0a]">
+            {["", ...categories].map(c => <button key={c || "all"} type="button" onClick={() => { setCategory(c); setSortOpen(false); }} className="block w-full min-h-[44px] px-4 py-2 text-left display-font text-xs uppercase hover:bg-[#ff5b1f]">{c || "ALL CATEGORIES"}</button>)}
+          </div>}
+        </div>
+        <div className="relative">
+          <button type="button" onClick={() => setOrderOpen(v => !v)} className="min-h-[44px] w-full px-4 py-3 border-[3px] border-black bg-white display-font text-xs uppercase hover:bg-[#ff5b1f]">ORDER: {({newest:"NEWEST",oldest:"OLDEST",az:"A–Z",za:"Z–A"})[sortMode]}</button>
+          {orderOpen && <div className="absolute z-30 top-full right-0 mt-1 min-w-full border-[3px] border-black bg-white shadow-[6px_6px_0_0_#0a0a0a]">{[["newest","Newest"],["oldest","Oldest"],["az","A–Z"],["za","Z–A"]].map(([v,l])=><button key={v} type="button" onClick={()=>{setSortMode(v);setOrderOpen(false)}} className="block w-full min-h-[44px] px-4 py-2 text-left display-font text-xs uppercase hover:bg-[#ff5b1f]">{l}</button>)}</div>}
         </div>
       </div>
 
@@ -106,7 +91,7 @@ export default function News() {
         </div>
       ) : (
         <div className="mt-6 grid md:grid-cols-2 gap-4">
-          {filtered.map((n, i) => (
+          {sorted.map((n, i) => (
             <Link to={`/news/${n.id}`} key={n.id} className={`border-[3px] border-black bg-white card-lift overflow-hidden ${i === 0 ? "md:col-span-2" : ""}`}>
               <div className={`grid ${i === 0 ? "md:grid-cols-[1.4fr_1fr]" : "grid-cols-1"}`}>
                 <div className="relative border-b-[3px] md:border-b-0 md:border-r-[3px] border-black">

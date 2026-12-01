@@ -154,15 +154,17 @@ function NewsSlideText({ item }) {
 
 function NewsShowcase() {
   const { data: remoteNews, loading, error } = useRemoteState("news");
+  const { settings } = useSiteSettings();
   const latest = useMemo(
     () =>
       [...remoteNews]
+        .filter(item => !settings.homeNewsConfigured || String(settings.homeNewsIds || "").split(",").includes(String(item.id)))
         .sort((a, b) => {
           const dateCmp = String(b.date || "").localeCompare(String(a.date || ""));
           return dateCmp !== 0 ? dateCmp : Number(b.id || 0) - Number(a.id || 0);
         })
         .slice(0, 5),
-    [remoteNews]
+    [remoteNews, settings.homeNewsConfigured, settings.homeNewsIds]
   );
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -401,7 +403,8 @@ function WantedDriverCard({ onApply }) {
 
 function GalleryBlock() {
   const { data: remoteGallery, loading, error } = useRemoteState("gallery");
-  const shots = remoteGallery.slice(0, 4);
+  const { settings } = useSiteSettings();
+  const shots = remoteGallery.filter(item => !settings.homeGalleryConfigured || String(settings.homeGalleryIds || "").split(",").includes(String(item.id))).slice(0, 4);
   return (
     <div className="border-[3px] border-black bg-white card-lift">
       <div className="flex items-center justify-between px-5 py-3 border-b-[3px] border-black bg-[#ff5b1f]">
@@ -445,7 +448,8 @@ function GalleryBlock() {
 
 function RostersStrip() {
   const { data: remoteDrivers, loading, error } = useRemoteState("drivers");
-  const featured = useMemo(() => sortDriversByNumber(remoteDrivers).slice(0, 4), [remoteDrivers]);
+  const { settings } = useSiteSettings();
+  const featured = useMemo(() => sortDriversByNumber(remoteDrivers.filter(item => !settings.homeDriversConfigured || String(settings.homeDriverIds || "").split(",").includes(String(item.id)))).slice(0, 4), [remoteDrivers, settings.homeDriversConfigured, settings.homeDriverIds]);
   return (
     <section className="max-w-7xl mx-auto px-3 md:px-6 mt-4">
       <div className="relative border-[3px] border-black bg-[#ff5b1f] overflow-hidden">

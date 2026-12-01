@@ -16,5 +16,13 @@ public class SiteSettings {
     public String driversCount = "6";
     public String championships = "12";
 
+    // Homepage content selections (stored as comma-separated entity IDs)
+    public String homeNewsIds = "";
+    public String homeGalleryIds = "";
+    public String homeDriverIds = "";
+    public boolean homeNewsConfigured = false;
+    public boolean homeGalleryConfigured = false;
+    public boolean homeDriversConfigured = false;
+
     public SiteSettings() {}
 }

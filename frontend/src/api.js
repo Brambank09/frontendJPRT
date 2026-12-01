@@ -7,6 +7,12 @@ export const DEFAULT_SITE_SETTINGS = {
   podiums: "143",
   driversCount: "6",
   championships: "12",
+  homeNewsIds: "",
+  homeGalleryIds: "",
+  homeDriverIds: "",
+  homeNewsConfigured: false,
+  homeGalleryConfigured: false,
+  homeDriversConfigured: false,
 };
 
 function readCookie(name) {
